@@ -1,5 +1,5 @@
-// Between Seven and Eight — the elevator explains, in its own
-// first-person voice, why it stopped between floors.
+// Between Seven and Eight
+// The elevator explains, first person, why it stopped mid-shaft.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -17,4 +17,4 @@ if (excuse.includes('\n')) {
 const target = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(target, { recursive: true });
 writeFileSync(join(target, 'entry.txt'), excuse + '\n', 'utf8');
-console.log(`the elevator stopped for ${count} characters`);
+console.log(`between seven and eight, ${count} characters`);
