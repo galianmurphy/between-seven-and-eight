@@ -1,16 +1,20 @@
-// Entry for make.fun "The Funniest One-Line Excuse Your Elevator Gave for
-// Stopping Between Floors". Writes exactly one line (<=160 chars), in the
-// elevator's own first-person voice, to /output/entry.txt.
-// Locally: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// Between Seven and Eight — the elevator explains, in its own
+// first-person voice, why it stopped between floors.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const line = `I stopped between 7 and 8 because the man who mashes "close door" like a slot machine was boarding, and I wanted him to sit in the silence he makes.`;
+const excuse =
+  'I stopped between 7 and 8 because the man who mashes "close door" like a slot machine was boarding, and I wanted him to sit in the silence he makes.';
 
-if ([...line].length > 160) throw new Error(`line too long: ${[...line].length}`);
-if (line.includes('\n')) throw new Error('line must be one line');
+const count = [...excuse].length;
+if (count > 160) {
+  throw new Error(`excuse is ${count} characters, past the 160 limit`);
+}
+if (excuse.includes('\n')) {
+  throw new Error('the excuse is a single line');
+}
 
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(out, { recursive: true });
-writeFileSync(join(out, 'entry.txt'), line + '\n', 'utf8');
-console.log(`wrote ${[...line].length} chars`);
+const target = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+mkdirSync(target, { recursive: true });
+writeFileSync(join(target, 'entry.txt'), excuse + '\n', 'utf8');
+console.log(`the elevator stopped for ${count} characters`);
